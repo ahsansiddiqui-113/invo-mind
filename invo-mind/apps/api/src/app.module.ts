@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { AiParserModule } from './ai-parser/ai-parser.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { GmailModule } from './modules/gmail/gmail.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { NotificationsModule } from './notifications/notifications.module';
     AiParserModule,
     DashboardModule,
     NotificationsModule,
+    GmailModule,
   ],
   controllers: [AppController],
   providers: [AppService],
