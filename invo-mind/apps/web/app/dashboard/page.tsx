@@ -61,9 +61,9 @@ export default function Dashboard() {
 
       {/* Summary cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
-        <Card label="Monthly Spend" value={`${data?.currency ?? 'USD'} ${data?.totalMonthlySpend?.toFixed(2) ?? '0.00'}`} />
-        <Card label="Active Subscriptions" value={String(data?.activeCount ?? 0)} />
-        <Card label="Upcoming Renewals" value={String(data?.upcomingRenewals?.length ?? 0)} />
+        <Card label="Monthly Spend" value={`${data?.currency ?? 'USD'} ${data?.totalMonthlySpend?.toFixed(2) ?? '0.00'}`} color="#0ea5e9" />
+        <Card label="Active Subscriptions" value={String(data?.activeCount ?? 0)} color="#10b981" />
+        <Card label="Upcoming Renewals" value={String(data?.upcomingRenewals?.length ?? 0)} color="#f59e0b" />
       </div>
 
       {/* Actions */}
@@ -120,11 +120,11 @@ export default function Dashboard() {
   );
 }
 
-function Card({ label, value }: { label: string; value: string }) {
+function Card({ label, value, color = '#111' }: { label: string; value: string; color?: string }) {
   return (
     <div style={{ background: '#f8f9fa', borderRadius: '8px', padding: '1.25rem', textAlign: 'center' }}>
       <div style={{ fontSize: '0.8rem', color: '#888', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</div>
-      <div style={{ fontSize: '1.6rem', fontWeight: 700 }}>{value}</div>
+      <div style={{ fontSize: '1.6rem', fontWeight: 700, color }}>{value}</div>
     </div>
   );
 }
